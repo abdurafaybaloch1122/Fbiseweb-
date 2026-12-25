@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBISE Prep Hub — Offline MCQ Practice</title>
+<style>
+:root{--navy:#0B1F3A;--teal:#14B8A6;--teal-d:#0D9488;--amber:#F4B740;--bg:#F6F8FB;--card:#ffffff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
+html.dark{--bg:#0A1220;--card:#0f1a2e;--text:#e2e8f0;--muted:#94a3b8;--border:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+#app{max-width:680px;margin:0 auto;padding:16px 14px 48px}
+.hero{background:linear-gradient(135deg,var(--navy),#132B4D);color:#fff;border-radius:16px;padding:20px 18px;margin-bottom:14px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero h1{margin:0;font-size:1.35rem}
+.hero-sub{margin:6px 0 0;color:#CBD5E1;font-size:.85rem}
+.disclaimer{margin:8px 0 0;color:var(--amber);font-size:.72rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(11,31,58,.08)}
+.card h2{margin:0 0 10px;font-size:.95rem}
+.row{display:flex;gap:8px;align-items:center}
+.wrap{flex-wrap:wrap}
+.end{justify-content:flex-end}
+.pill{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.15s}
+.pill small{font-weight:400;color:var(--muted)}
+.pill.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.pill.sel small{color:#CCFBF1}
+.chip{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:7px 11px;font-size:.78rem;cursor:pointer}
+.chip.sel{border-color:var(--teal);background:rgba(20,184,166,.12);font-weight:700}
+.chip.dim{opacity:.55}
+.badge{display:inline-block;background:rgba(100,116,139,.15);color:var(--muted);border-radius:999px;padding:1px 8px;font-size:.68rem;font-weight:700}
+.b-easy{background:rgba(20,184,166,.15);color:var(--teal-d)}
+html.dark .b-easy{color:var(--teal)}
+.b-medium{background:rgba(244,183,64,.18);color:#a16207}
+html.dark .b-medium{color:var(--amber)}
+.b-hard{background:rgba(239,68,68,.15);color:#b91c1c}
+html.dark .b-hard{color:#f87171}
+.b-ok{background:rgba(20,184,166,.15);color:var(--teal-d)}
+html.dark .b-ok{color:var(--teal)}
+.b-no{background:rgba(239,68,68,.15);color:#b91c1c}
+html.dark .b-no{color:#f87171}
+.muted{color:var(--muted);font-size:.8rem}
+.center{text-align:center}
+.link-btn{background:none;border:none;color:var(--teal-d);font-weight:700;font-size:.8rem;cursor:pointer;padding:0}
+html.dark .link-btn{color:var(--teal)}
+.btn{border:none;border-radius:12px;padding:12px 18px;font-size:.92rem;font-weight:700;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;padding:15px;font-size:1rem}
+.primary{background:var(--teal);color:#fff}
+.primary:not(:disabled):active{background:var(--teal-d)}
+.amber{background:var(--amber);color:var(--navy)}
+.outline{background:var(--card);border:1.5px solid var(--border);color:var(--text)}
+.ghost{background:transparent;color:var(--muted)}
+.icon-btn{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:6px 10px;font-size:1rem;cursor:pointer;color:var(--text)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.qhead strong{font-size:.95rem}
+.qhead-right{display:flex;align-items:center;gap:8px}
+.mode-tag{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 8px;font-size:.68rem;font-weight:700;margin-right:8px}
+html.dark .mode-tag{background:var(--teal)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:rgba(20,184,166,.15);color:var(--teal-d);padding:4px 10px;border-radius:10px;font-size:.85rem}
+html.dark .timer{color:var(--teal)}
+.timer.low{background:rgba(244,183,64,.2);color:#a16207}
+.timer.crit{background:rgba(239,68,68,.18);color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.bar{height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar-fill{height:100%;background:var(--teal);border-radius:999px;transition:width .25s}
+.qcard{animation:pop .18s ease}
+@keyframes pop{from{opacity:.4;transform:translateY(6px)}to{opacity:1}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.qtext{font-size:1.02rem;font-weight:600;margin:12px 0}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts.small{gap:6px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:11px 13px;font-size:.9rem;cursor:pointer;transition:.12s}
+.opt:not(:disabled):active{border-color:var(--teal)}
+.opt.picked{border-color:var(--teal);background:rgba(20,184,166,.1);font-weight:600}
+.opt.correct{border-color:var(--teal);background:rgba(20,184,166,.14);font-weight:700}
+.opt.wrong{border-color:#fca5a5;background:rgba(239,68,68,.1)}
+.opt-letter{flex:0 0 26px;height:26px;display:grid;place-items:center;background:rgba(100,116,139,.15);border-radius:8px;font-size:.72rem;font-weight:800;text-transform:uppercase}
+.opt.correct .opt-letter{background:var(--teal);color:#fff}
+.opt.wrong .opt-letter{background:#ef4444;color:#fff}
+.tag-ok{margin-left:auto;color:var(--teal-d);font-weight:800;font-size:.75rem}
+html.dark .tag-ok{color:var(--teal)}
+.tag-no{margin-left:auto;color:#dc2626;font-weight:800;font-size:.75rem}
+html.dark .tag-no{color:#f87171}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:.85rem;background:rgba(244,183,64,.14)}
+.fb-ok{background:rgba(20,184,166,.13)}
+.fb strong{margin-right:4px}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 12px}
+.qnav .btn{padding:10px 14px;font-size:.85rem}
+.star{margin-left:auto;background:none;border:none;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--muted);padding:2px 6px;border-radius:8px}
+.star.on{background:var(--amber);color:var(--navy)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;z-index:50}
+.modal{width:100%;max-width:420px}
+.modal h3{margin:0 0 10px}
+.legend{font-size:.75rem;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.dot{width:12px;height:12px;border-radius:4px;background:var(--border);display:inline-block;margin-right:4px}
+.dot.ok{background:var(--teal)}
+.dot.mark{background:var(--amber)}
+.gridbox{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.gcell{aspect-ratio:1;border:none;border-radius:10px;background:var(--border);color:var(--text);font-weight:700;cursor:pointer;font-size:.85rem}
+.gcell.done{background:var(--teal);color:#fff}
+.gcell.marked{background:var(--amber);color:var(--navy)}
+.gcell.cur{outline:3px solid var(--navy);outline-offset:1px}
+html.dark .gcell.cur{outline-color:#fff}
+.warn{color:#a16207}
+html.dark .warn{color:var(--amber)}
+.result-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring{width:120px;height:120px;flex:0 0 120px}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:10}
+.ring-fg{fill:none;stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.ring-pct{font-size:1.7rem;font-weight:800;fill:var(--text);text-anchor:middle}
+.ring-sub{font-size:.6rem;fill:var(--muted);text-anchor:middle}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;min-width:220px}
+.stats div{text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px}
+.stats b{display:block;font-size:1.1rem}
+.stats span{font-size:.68rem;color:var(--muted)}
+.tabs{margin-bottom:12px}
+.review{border-left:4px solid var(--border)}
+.review.ok{border-left-color:var(--teal)}
+.review.no{border-left-color:#ef4444}
+.review.skip{border-left-color:var(--border)}
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.72rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>This offline quiz app needs JavaScript enabled.</noscript>
+<script>var DATA = {"phy9":{"name":"Physics — SSC-I (Grade 9)","code":"PHY9","chapters":["Physical Quantities and Measurement","Kinematics","Dynamics - I","Dynamics - II","Pressure and Deformation in Solids","Work and Energy","Density and Temperature","Magnetism","Nature of Science"],"questions":[{"c":"Physical Quantities and Measurement","q":"The SI unit of length is the:","o":["metre","kilogram","second","newton"],"a":0,"e":"Length is a base quantity measured in metres; the kilogram is mass, the second is time, and the newton is force.","d":"easy"},{"c":"Physical Quantities and Measurement","q":"Which of the following is a base quantity?","o":["Force","Length","Velocity","Weight"],"a":1,"e":"The SI defines seven base quantities (length, mass, time, current, temperature, amount of substance, luminous intensity). Force, velocity and weight are derived quantities.","d":"easy"},{"c":"Physical Quantities and Measurement","q":"The prefix 'nano' represents a multiplier of:","o":["10⁻⁶","10⁻³","10⁻⁹","10⁹"],"a":2,"e":"nano means 10⁻⁹, so 1 nanometre = 10⁻⁹ metre. Milli is 10⁻³ and micro is 10⁻⁶.","d":"easy"},{"c":"Physical Quantities and Measurement","q":"The prefix 'giga' represents:","o":["10⁶","10⁹","10¹²","10³"],"a":1,"e":"giga means 10⁹, so 1 gigametre = 10⁹ m. Tera is 10¹² and mega is 10⁶.","d":"medium"},{"c":"Physical Quantities and Measurement","q":"The least count of a standard vernier callipers is:","o":["0.1 cm","0.01 cm","0.001 cm","1 cm"],"a":1,"e":"With 10 vernier divisions covering 9 main-scale divisions, the least count is 0.1 mm, i.e. 0.01 cm.","d":"medium"},{"c":"Physical Quantities and Measurement","q":"A screw gauge is the most suitable instrument for measuring the:","o":["diameter of a wire","length of a pencil","volume of a liquid","internal diameter of a beaker"],"a":0,"e":"A screw gauge has a least count of 0.01 mm, fine enough for the diameter of a thin wire; a measuring cylinder handles volumes.","d":"medium"},{"c":"Physical Quantities and Measurement","q":"The least count of a standard screw gauge is:","o":["0.1 mm","0.01 mm","1 mm","0.1 cm"],"a":1,"e":"With 50 or 100 divisions on the circular scale, a screw gauge typically reads to 0.01 mm (0.001 cm).","d":"medium"},{"c":"Physical Quantities and Measurement","q":"The volume of an irregularly shaped solid is best found using:","o":["a metre rule","a measuring cylinder (by displacement)","vernier callipers","a screw gauge"],"a":1,"e":"Submerging the solid in a partly filled measuring cylinder raises the water level by a volume equal to the solid's volume.","d":"easy"},{"c":"Physical Quantities and Measurement","q":"How many metres are there in 2.5 km?","o":["250 m","2500 m","25 000 m","250 000 m"],"a":1,"e":"kilo means 1000, so 2.5 km = 2.5 × 1000 = 2500 m.","d":"easy"},{"c":"Physical Quantities and Measurement","q":"Random errors in repeated readings can be reduced by:","o":["using a rougher instrument","taking the average of several readings","reading the scale from an angle","ignoring small values"],"a":1,"e":"Averaging several readings cancels out random fluctuations in both directions, giving a more reliable value.","d":"medium"},{"c":"Physical Quantities and Measurement","q":"Which set contains only vector quantities?","o":["Speed, distance, time","Displacement, force, velocity","Mass, temperature, length","Energy, work, power"],"a":1,"e":"Vectors need both magnitude and direction. Displacement, force and velocity are vectors; speed, distance, mass, energy and so on are scalars.","d":"medium"},{"c":"Physical Quantities and Measurement","q":"The number of significant figures in 0.00340 is:","o":["2","3","5","6"],"a":1,"e":"Leading zeros are not significant; the digits 3, 4 and the trailing 0 are significant — three significant figures.","d":"hard"},{"c":"Kinematics","q":"Distance is a scalar while displacement is a:","o":["scalar","vector","base unit","constant"],"a":1,"e":"Displacement has both magnitude and direction, so it is a vector; distance only has magnitude.","d":"easy"},{"c":"Kinematics","q":"The SI unit of acceleration is:","o":["m/s","m/s²","m","m·s⁻¹"],"a":1,"e":"Acceleration is the rate of change of velocity per unit time, so its unit is metre per second squared (m/s²).","d":"easy"},{"c":"Kinematics","q":"The slope of a distance–time graph gives:","o":["acceleration","speed","force","displacement"],"a":1,"e":"Slope = change in distance ÷ change in time, which is the definition of speed.","d":"easy"},{"c":"Kinematics","q":"The slope of a velocity–time graph gives:","o":["distance","speed","acceleration","momentum"],"a":2,"e":"Slope = change in velocity ÷ change in time, which is acceleration.","d":"easy"},{"c":"Kinematics","q":"The area under a velocity–time graph represents:","o":["acceleration","distance covered","force","power"],"a":1,"e":"Velocity × time = distance, so the area enclosed by the velocity–time curve equals the distance travelled.","d":"easy"},{"c":"Kinematics","q":"A body moving with uniform velocity has acceleration equal to:","o":["zero","10 m/s²","9.8 m/s²","increasing"],"a":0,"e":"Uniform (constant) velocity means velocity is not changing, so acceleration, the rate of change of velocity, is zero.","d":"easy"},{"c":"Kinematics","q":"Starting from rest, a body accelerates uniformly at 5 m/s² for 4 s. Its final velocity is:","o":["9 m/s","20 m/s","25 m/s","40 m/s"],"a":1,"e":"Using vf = vi + at: vf = 0 + (5)(4) = 20 m/s.","d":"medium"},{"c":"Kinematics","q":"In the case above, the distance covered in those 4 s is:","o":["20 m","40 m","80 m","10 m"],"a":1,"e":"Using s = ½at²: s = ½(5)(4²) = 40 m, or the average velocity (10 m/s) times 4 s.","d":"medium"},{"c":"Kinematics","q":"The approximate value of gravitational acceleration near the Earth's surface is:","o":["10 m/s² downward","0 m/s²","10 m/s upward","100 m/s² downward"],"a":0,"e":"Free-falling bodies accelerate at about 10 m/s² (more precisely 9.8 m/s²) directed toward the Earth's centre.","d":"easy"},{"c":"Kinematics","q":"A ball thrown vertically upward has, at its highest point:","o":["zero velocity but downward acceleration g","zero acceleration","maximum velocity","zero velocity and zero acceleration"],"a":0,"e":"At the top the ball momentarily stops (v = 0), but gravity still acts downward with acceleration g.","d":"medium"},{"c":"Kinematics","q":"A car covers 100 m in 10 s. Its average speed is:","o":["1 m/s","10 m/s","100 m/s","1000 m/s"],"a":1,"e":"Average speed = distance ÷ time = 100/10 = 10 m/s.","d":"easy"},{"c":"Kinematics","q":"A train slowing from 20 m/s to rest in 8 s has an average acceleration of:","o":["+2.5 m/s²","−2.5 m/s²","−160 m/s²","0 m/s²"],"a":1,"e":"a = (vf − vi)/t = (0 − 20)/8 = −2.5 m/s². Negative acceleration is called retardation.","d":"medium"},{"c":"Dynamics - I","q":"Newton's first law of motion is also called the law of:","o":["momentum","inertia","gravitation","action–reaction"],"a":1,"e":"The first law states that a body stays at rest or in uniform motion unless acted on by a force — a statement of inertia.","d":"easy"},{"c":"Dynamics - I","q":"The inertia of a body depends on its:","o":["speed","mass","shape","colour"],"a":1,"e":"More massive bodies resist changes to their state of motion more strongly, so inertia is a property of mass.","d":"easy"},{"c":"Dynamics - I","q":"The force needed to accelerate a 2 kg body at 3 m/s² is:","o":["1.5 N","5 N","6 N","12 N"],"a":2,"e":"Using Newton's second law F = ma: F = 2 × 3 = 6 N.","d":"easy"},{"c":"Dynamics - I","q":"To every action there is an equal and opposite reaction. This is Newton's:","o":["first law","second law","third law","law of gravitation"],"a":2,"e":"Action–reaction pairs between two bodies are described by Newton's third law.","d":"easy"},{"c":"Dynamics - I","q":"Passengers fall forward when a bus suddenly stops because of their:","o":["inertia","weight","friction with the seat","momentum loss"],"a":0,"e":"Their bodies keep moving at the bus's earlier speed (inertia of motion) until something stops them.","d":"easy"},{"c":"Dynamics - I","q":"The weight of a 5 kg body near the Earth's surface (g ≈ 10 m/s²) is:","o":["5 N","50 N","500 N","0.5 N"],"a":1,"e":"Weight = mg = 5 × 10 = 50 N. Mass (5 kg) stays the same everywhere; weight depends on g.","d":"easy"},{"c":"Dynamics - I","q":"Mass and weight differ because weight:","o":["is constant everywhere","changes with the local value of g","is measured in kilograms","never changes"],"a":1,"e":"Weight is the gravitational force mg, so it changes from place to place (e.g. Moon ≈ 1/6 of Earth), while mass is constant.","d":"medium"},{"c":"Dynamics - I","q":"Rocket propulsion is a direct application of Newton's:","o":["first law","second law","third law","law of cooling"],"a":2,"e":"The rocket pushes exhaust gases backward (action), and the gases push the rocket forward (reaction).","d":"easy"},{"c":"Dynamics - I","q":"Wearing seat belts in cars reduces injury mainly by:","o":["increasing the car's inertia","extending the time over which the passenger's momentum changes","reducing the passenger's mass","eliminating friction"],"a":1,"e":"A longer stopping time means a smaller force for the same momentum change (F = Δp/Δt).","d":"medium"},{"c":"Dynamics - I","q":"One newton equals:","o":["1 kg·m/s","1 kg·m/s²","1 kg·m²/s²","1 kg/m·s²"],"a":1,"e":"From F = ma, 1 N = 1 kg × 1 m/s² = 1 kg·m/s². (kg·m²/s² is a joule, an energy unit.)","d":"medium"},{"c":"Dynamics - I","q":"Dust comes out of a hanging carpet when it is beaten with a stick because of the dust's:","o":["weight","inertia","density","adhesion to air"],"a":1,"e":"The carpet moves suddenly but the dust particles tend to stay at rest (inertia of rest) and are shaken loose.","d":"easy"},{"c":"Dynamics - II","q":"The momentum of a body is defined as:","o":["mass × acceleration","mass × velocity","force × time","force × distance"],"a":1,"e":"Momentum p = mv, measured in kg·m/s.","d":"easy"},{"c":"Dynamics - II","q":"Force may also be expressed as the rate of change of:","o":["energy","momentum","mass","velocity squared"],"a":1,"e":"Newton's second law can be written F = Δp/Δt: force equals the rate of change of momentum.","d":"medium"},{"c":"Dynamics - II","q":"The recoil of a fired gun is explained by:","o":["conservation of momentum","conservation of charge","Newton's law of gravitation","Hooke's law"],"a":0,"e":"Total momentum is zero before firing, so the forward momentum of the bullet must be balanced by the backward momentum of the gun.","d":"medium"},{"c":"Dynamics - II","q":"Friction always acts:","o":["along the direction of motion","opposite to the direction of relative motion","vertically upward","in any random direction"],"a":1,"e":"Friction opposes the relative sliding (or attempted sliding) between two surfaces in contact.","d":"easy"},{"c":"Dynamics - II","q":"Which type of friction is generally the smallest?","o":["Static friction","Sliding friction","Rolling friction","Fluid friction"],"a":2,"e":"Rolling friction is smaller than sliding friction, which is why ball bearings and wheels reduce effort.","d":"medium"},{"c":"Dynamics - II","q":"Which of these is a way to reduce friction between machine parts?","o":["Making surfaces rougher","Adding a lubricant or ball bearings","Increasing the normal force","Removing the lubricant"],"a":1,"e":"Lubricants separate surfaces with a fluid layer, and ball bearings replace sliding with rolling — both cut friction.","d":"medium"},{"c":"Dynamics - II","q":"The centripetal force on a body moving in a circle is directed:","o":["away from the centre","toward the centre of the circle","along the tangent","vertically downward always"],"a":1,"e":"'Centripetal' means centre-seeking; without this inward force the body would move off along a tangent.","d":"medium"},{"c":"Dynamics - II","q":"The centripetal force on a mass m moving with speed v in a circle of radius r is:","o":["mv²/r","mv/r²","mvr","m²v/r"],"a":0,"e":"Fc = mv²/r. Doubling the speed quadruples the required force; doubling the radius halves it.","d":"medium"},{"c":"Dynamics - II","q":"Mud flies off the edge of a spinning wheel because:","o":["gravity pulls it outward","no centripetal force is provided to keep it in circular motion","the wheel attracts it","of air resistance"],"a":1,"e":"The mud's adhesion cannot supply the required centripetal force, so it leaves the wheel along a tangent.","d":"medium"},{"c":"Dynamics - II","q":"A car turning a corner on a flat road relies on ______ to provide the centripetal force.","o":["its engine","friction between tyres and road","gravity","air pressure"],"a":1,"e":"Tyre–road friction supplies the inward force; if it is insufficient (ice, high speed) the car skids outward.","d":"medium"},{"c":"Dynamics - II","q":"A 2 kg trolley moving at 3 m/s collides with and sticks to a stationary 1 kg trolley. Their common velocity is:","o":["3 m/s","2 m/s","1.5 m/s","1 m/s"],"a":1,"e":"Momentum is conserved: (2)(3) + 0 = (2 + 1)v, so v = 6/3 = 2 m/s.","d":"hard"},{"c":"Pressure and Deformation in Solids","q":"Pressure is defined as:","o":["force × area","force ÷ area","area ÷ force","mass × volume"],"a":1,"e":"P = F/A, measured in pascals (Pa), where 1 Pa = 1 N/m².","d":"easy"},{"c":"Pressure and Deformation in Solids","q":"A camel walks easily on sand because its broad feet:","o":["increase the pressure on the sand","reduce the pressure by increasing the contact area","reduce its weight","increase friction"],"a":1,"e":"For the same force, a larger area means smaller pressure (P = F/A), so the feet sink less.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"A knife cuts better when sharpened because a smaller edge area:","o":["decreases pressure","increases the pressure for the same applied force","increases friction","reduces the force needed to hold it"],"a":1,"e":"P = F/A: concentrating the same force on a tiny area produces a very high pressure.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"Hydraulic presses and car lifts work on the principle of:","o":["Hooke's law","Pascal's law","Archimedes' principle","Newton's third law"],"a":1,"e":"Pascal's law: pressure applied to an enclosed fluid is transmitted equally throughout, letting a small force lift a large load.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"According to Hooke's law, within the elastic limit the extension of a spring is:","o":["inversely proportional to the applied force","directly proportional to the applied force","independent of force","proportional to the square of force"],"a":1,"e":"F ∝ x: doubling the stretching force doubles the extension, until the elastic limit is crossed.","d":"easy"},{"c":"Pressure and Deformation in Solids","q":"Strain is defined as:","o":["force per unit area","extension ÷ original length","stress × area","force ÷ extension"],"a":1,"e":"Strain = ΔL/L, a ratio of two lengths, so it has no unit. Force per unit area is stress.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"Young's modulus is the ratio of:","o":["strain to stress","stress to strain","force to strain","stress to area"],"a":1,"e":"Young's modulus = stress/strain; it measures the stiffness of a material.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"The elastic limit of a material is the maximum stress up to which:","o":["the material breaks","the material returns to its original shape when the force is removed","the material flows like a liquid","stress becomes zero"],"a":1,"e":"Beyond the elastic limit the deformation becomes permanent and the material does not fully recover.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"One pascal equals one:","o":["newton per metre","newton per square metre","joule per metre","kilogram per metre"],"a":1,"e":"1 Pa = 1 N/m², the pressure exerted by 1 N acting on 1 m².","d":"easy"},{"c":"Pressure and Deformation in Solids","q":"A brick wall is usually built with a wide base to:","o":["increase the pressure on the ground","spread the weight over a larger area, reducing pressure","make it taller","reduce air friction"],"a":1,"e":"A larger base area distributes the same weight, so the ground experiences less pressure and does not sink.","d":"medium"},{"c":"Pressure and Deformation in Solids","q":"Which device measures force directly?","o":["Barometer","Spring balance (newton-meter)","Hygrometer","Ammeter"],"a":1,"e":"A spring balance stretches in proportion to the applied force (Hooke's law) and is calibrated in newtons.","d":"easy"},{"c":"Work and Energy","q":"Work done is defined as:","o":["force × distance moved in the direction of the force","force × time","mass × velocity","power × distance"],"a":0,"e":"W = Fs cosθ; its SI unit is the joule (J).","d":"easy"},{"c":"Work and Energy","q":"The work done by a force acting perpendicular to the displacement is:","o":["maximum","zero","negative","equal to the force"],"a":1,"e":"W = Fs cos90° = 0, since cos 90° = 0. Carrying a load horizontally does no work against gravity.","d":"medium"},{"c":"Work and Energy","q":"The kinetic energy of a 2 kg body moving at 3 m/s is:","o":["3 J","6 J","9 J","18 J"],"a":2,"e":"KE = ½mv² = ½ × 2 × 3² = 9 J.","d":"medium"},{"c":"Work and Energy","q":"The potential energy of a 2 kg body raised 5 m above the ground (g ≈ 10 m/s²) is:","o":["10 J","50 J","100 J","200 J"],"a":2,"e":"PE = mgh = 2 × 10 × 5 = 100 J.","d":"easy"},{"c":"Work and Energy","q":"Power is defined as:","o":["work × time","work done per unit time","force × distance","energy stored"],"a":1,"e":"P = W/t, measured in watts; 1 W = 1 J/s.","d":"easy"},{"c":"Work and Energy","q":"One kilowatt-hour (kWh) equals:","o":["3.6 × 10³ J","3.6 × 10⁶ J","1000 J","3.6 × 10⁹ J"],"a":1,"e":"1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J of energy (not power).","d":"medium"},{"c":"Work and Energy","q":"In a torch, the main energy conversion is:","o":["chemical → electrical → light and heat","light → chemical","electrical → chemical only","heat → light only"],"a":0,"e":"The battery's chemical energy drives current (electrical), which the bulb converts to light plus some heat.","d":"medium"},{"c":"Work and Energy","q":"The law of conservation of energy states that energy:","o":["can be created in machines","can be destroyed by friction","can neither be created nor destroyed, only changed in form","always decreases"],"a":2,"e":"Energy only transforms between forms; the total amount of an isolated system stays constant.","d":"easy"},{"c":"Work and Energy","q":"A motor consumes 200 J and delivers 150 J of useful output. Its efficiency is:","o":["50%","67%","75%","133%"],"a":2,"e":"Efficiency = useful output ÷ input × 100 = 150/200 × 100 = 75%.","d":"medium"},{"c":"Work and Energy","q":"If the speed of a body is doubled, its kinetic energy becomes:","o":["double","half","four times","unchanged"],"a":2,"e":"KE ∝ v², so doubling v multiplies KE by 2² = 4.","d":"medium"},{"c":"Work and Energy","q":"The kilowatt-hour is a commercial unit of:","o":["power","energy","force","current"],"a":1,"e":"Electricity meters record energy consumed: power × time = kWh.","d":"medium"},{"c":"Work and Energy","q":"Which of the following is NOT a renewable energy source?","o":["Solar energy","Wind energy","Coal","Hydropower"],"a":2,"e":"Coal is a finite fossil fuel; solar, wind and hydropower are replenished naturally.","d":"easy"},{"c":"Density and Temperature","q":"Density is defined as:","o":["mass × volume","mass ÷ volume","volume ÷ mass","force ÷ area"],"a":1,"e":"ρ = m/V, typically in kg/m³ (or g/cm³).","d":"easy"},{"c":"Density and Temperature","q":"An object will float in a liquid if its density is:","o":["greater than the liquid's","less than the liquid's","equal to 1000 kg/m³ always","irrelevant"],"a":1,"e":"Buoyancy (Archimedes' principle) lifts objects less dense than the fluid; denser objects sink.","d":"easy"},{"c":"Density and Temperature","q":"Ice floats on water because ice:","o":["has a greater density than water","has a lower density than water","is lighter than air","contains no mass"],"a":1,"e":"Water expands on freezing, so ice is about 8% less dense than liquid water and floats.","d":"easy"},{"c":"Density and Temperature","q":"According to the kinetic molecular theory, particles of matter:","o":["are always at rest","are in constant random motion","only move when heated strongly","move only in solids"],"a":1,"e":"All particles vibrate or move continuously; the motion is weakest in solids and strongest in gases.","d":"easy"},{"c":"Density and Temperature","q":"On heating, which state of matter expands the most?","o":["Solid","Liquid","Gas","They all expand equally"],"a":2,"e":"Gas particles are far apart with weak attractions, so a given temperature rise causes the largest expansion; solids expand least.","d":"easy"},{"c":"Density and Temperature","q":"To convert a temperature from Celsius to Kelvin:","o":["add 273","subtract 273","multiply by 273","divide by 273"],"a":0,"e":"K = °C + 273 (approximately; more precisely 273.15). So 25 °C ≈ 298 K.","d":"medium"},{"c":"Density and Temperature","q":"Absolute zero corresponds to:","o":["0 °C","−273 °C","100 °C","273 °C"],"a":1,"e":"Absolute zero is 0 K, equal to −273 °C — the lowest possible temperature where particle kinetic energy is minimal.","d":"easy"},{"c":"Density and Temperature","q":"Water is used in car radiators because it has a:","o":["very low specific heat","very high specific heat","high freezing point","low boiling point"],"a":1,"e":"Water's specific heat (≈4200 J/kg·K) is unusually high, so it absorbs a lot of heat with only a small temperature rise.","d":"medium"},{"c":"Density and Temperature","q":"Latent heat of fusion is the heat needed to:","o":["raise a body's temperature by 1 K","change a solid into liquid without changing its temperature","vaporise a liquid","warm a gas"],"a":1,"e":"During melting, all supplied energy breaks particle bonds rather than raising temperature.","d":"medium"},{"c":"Density and Temperature","q":"Evaporation causes cooling because the liquid:","o":["absorbs heat from the surroundings as particles escape","releases heat to the surroundings","gains particles from the air","turns into a solid"],"a":0,"e":"The fastest molecules escape from the surface, taking energy with them and lowering the remaining liquid's temperature.","d":"easy"},{"c":"Density and Temperature","q":"Boiling differs from evaporation because boiling:","o":["happens only at the surface","occurs throughout the liquid at a fixed temperature","happens at any temperature","causes warming"],"a":1,"e":"Evaporation is a slow surface phenomenon at any temperature; boiling happens everywhere in the liquid at its boiling point.","d":"medium"},{"c":"Density and Temperature","q":"A bimetallic strip bends when heated because the two metals:","o":["have equal expansion rates","expand by different amounts","melt at the same time","lose their magnetism"],"a":1,"e":"Different expansion coefficients make one side longer, bending the strip — the principle of thermostats.","d":"medium"},{"c":"Magnetism","q":"Two like magnetic poles placed near each other will:","o":["attract each other","repel each other","cancel each other","do nothing"],"a":1,"e":"Like poles repel, unlike poles attract — the fundamental rule of magnetism.","d":"easy"},{"c":"Magnetism","q":"Which of the following materials is magnetic (ferromagnetic)?","o":["Copper","Iron","Aluminium","Glass"],"a":1,"e":"Iron, cobalt and nickel are strongly attracted to magnets; copper and aluminium are not.","d":"easy"},{"c":"Magnetism","q":"Outside a bar magnet, magnetic field lines are drawn:","o":["from the south pole to the north pole","from the north pole to the south pole","in closed circles around the middle","straight through the centre only"],"a":1,"e":"By convention, field lines leave the north pole and enter the south pole outside the magnet.","d":"medium"},{"c":"Magnetism","q":"The strength of an electromagnet can be increased by:","o":["reducing the current","increasing the number of turns and using a soft iron core","using a plastic core","removing the coil"],"a":1,"e":"More turns, larger current and a soft iron core all strengthen the magnetic field of an electromagnet.","d":"medium"},{"c":"Magnetism","q":"An electromagnet differs from a permanent magnet because an electromagnet:","o":["cannot be switched off","produces magnetism only while current flows","is always stronger","has no poles"],"a":1,"e":"Cutting the current destroys the magnetism, which makes electromagnets ideal for cranes, relays and bells.","d":"medium"},{"c":"Magnetism","q":"A current-carrying solenoid behaves like a:","o":["bar magnet","battery","resistor","capacitor"],"a":0,"e":"The coil produces a field with a north pole at one end and a south pole at the other, just like a bar magnet.","d":"medium"},{"c":"Magnetism","q":"Which everyday device uses an electromagnet?","o":["Electric bell","Ordinary ruler","Dry cell","Glass prism"],"a":0,"e":"Electric bells, relays, magnetic cranes and Maglev trains all rely on electromagnets.","d":"easy"},{"c":"Magnetism","q":"The Earth itself behaves like:","o":["a huge magnet","a charged capacitor","a solenoid battery","nothing magnetic"],"a":0,"e":"Earth's core produces a magnetic field — why compasses point approximately north–south.","d":"easy"},{"c":"Magnetism","q":"A freely suspended magnetic compass needle settles:","o":["in any direction","along the Earth's magnetic field (roughly north–south)","pointing straight down","perpendicular to the field"],"a":1,"e":"The needle's north pole is pulled toward the Earth's magnetic south (geographic north), aligning with the field.","d":"easy"},{"c":"Magnetism","q":"Soft iron is preferred as an electromagnet core because it:","o":["retains magnetism permanently","magnetises and demagnetises quickly","is a good insulator","cannot conduct electricity"],"a":1,"e":"Soft iron gains strong magnetism with current and loses it as soon as the current stops — ideal for switching devices.","d":"medium"},{"c":"Magnetism","q":"Magnetic field lines:","o":["can cross each other","never intersect each other","always point east","are absent near poles"],"a":1,"e":"Two lines would imply two field directions at one point, which is impossible — so field lines never cross.","d":"medium"},{"c":"Nature of Science","q":"Physics is best described as the study of:","o":["living things","matter, energy and their interactions","ancient history","chemical reactions only"],"a":1,"e":"Physics explores matter, motion, energy and the fundamental forces, from atoms to galaxies.","d":"easy"},{"c":"Nature of Science","q":"The scientific method usually begins with:","o":["a conclusion","an observation or question","a law","a published paper"],"a":1,"e":"Observation raises a question; a hypothesis is then proposed, tested by experiment, and evaluated.","d":"easy"},{"c":"Nature of Science","q":"A hypothesis is:","o":["a proven fact","a testable proposed explanation","a mathematical constant","the final answer"],"a":1,"e":"A hypothesis must make predictions that experiments can support or reject — that is what makes it scientific.","d":"easy"},{"c":"Nature of Science","q":"A scientific law differs from a theory because a law:","o":["explains why something happens","describes what happens, often as an equation","can never be tested","applies to biology only"],"a":1,"e":"Laws summarise patterns (e.g. F = ma); theories explain the underlying mechanism and are supported by many lines of evidence.","d":"medium"},{"c":"Nature of Science","q":"In a controlled experiment, a good practice is to change:","o":["all variables at once","only one variable at a time","no variables","the results"],"a":1,"e":"Changing one variable (independent) while holding others constant lets you attribute effects confidently.","d":"medium"},{"c":"Nature of Science","q":"Which medical technology depends directly on physics?","o":["MRI scanning","Crop rotation","Herbal medicine","Soap making"],"a":0,"e":"MRI uses strong magnetic fields and radio waves — applied electromagnetism from physics.","d":"easy"},{"c":"Nature of Science","q":"Scientific knowledge is best described as:","o":["fixed and final forever","subject to revision with new evidence","pure guesswork","identical to opinion"],"a":1,"e":"New experiments can refine or replace earlier conclusions — that self-correction is a strength of science.","d":"medium"},{"c":"Nature of Science","q":"Which of the following is a branch of physics?","o":["Optics","Botany","Zoology","Taxonomy"],"a":0,"e":"Optics (light), mechanics, thermodynamics and electromagnetism are physics branches; botany and zoology belong to biology.","d":"medium"}]},"bio9":{"name":"Biology — SSC-I (Grade 9)","code":"BIO9","chapters":["Introduction to Biology","Solving a Biological Problem","Biodiversity","Cells and Tissues","Cell Cycle","Enzymes","Bioenergetics","Nutrition","Transport"],"questions":[{"c":"Introduction to Biology","q":"The word 'biology' literally means the study of:","o":["the Earth","life","stars","chemicals"],"a":1,"e":"Bio = life, logos = study. Biology is the scientific study of living organisms and their interactions.","d":"easy"},{"c":"Introduction to Biology","q":"The study of plants is called:","o":["zoology","botany","microbiology","genetics"],"a":1,"e":"Botany covers plants; zoology covers animals; microbiology covers microorganisms.","d":"easy"},{"c":"Introduction to Biology","q":"Entomology is the branch of biology that studies:","o":["birds","insects","fishes","fungi"],"a":1,"e":"Entomology is the study of insects — one of the largest animal groups on Earth.","d":"medium"},{"c":"Introduction to Biology","q":"Which division of biology deals with microorganisms such as bacteria?","o":["Zoology","Microbiology","Anatomy","Entomology"],"a":1,"e":"Microbiology studies microscopic organisms — bacteria, viruses, microscopic fungi and protists.","d":"easy"},{"c":"Introduction to Biology","q":"The correct order of biological organisation, from smallest to largest, is:","o":["cell → tissue → organ → organ system","organ → cell → tissue → organism","tissue → cell → organism → organ","organism → organ → cell → tissue"],"a":0,"e":"Cells make tissues, tissues cooperate as organs, and organs work together as organ systems in an organism.","d":"easy"},{"c":"Introduction to Biology","q":"A group of similar cells performing the same function is called a:","o":["tissue","organ","population","community"],"a":0,"e":"Tissues are groups of similar cells doing a shared job; organs are made of several tissue types.","d":"easy"},{"c":"Introduction to Biology","q":"All the individuals of one species living in a given area form a:","o":["community","population","ecosystem","biome"],"a":1,"e":"A population is one species in an area; a community includes all populations; the ecosystem adds the physical environment.","d":"medium"},{"c":"Introduction to Biology","q":"Volvox is a good example of a:","o":["colonial organism","fully multicellular organism","virus","prokaryote"],"a":0,"e":"Volvox is a colony of many similar cells living together with little specialisation — between unicellular and multicellular life.","d":"medium"},{"c":"Introduction to Biology","q":"Which characteristic distinguishes living things from non-living matter?","o":["Growth, reproduction and response to stimuli","Having mass","Occupying space","Being made of atoms"],"a":0,"e":"Life shows metabolism, growth, reproduction, responsiveness and adaptation — non-living matter lacks these.","d":"easy"},{"c":"Introduction to Biology","q":"Biochemistry is the study that combines biology with:","o":["chemistry","geography","astronomy","history"],"a":0,"e":"Biochemistry explains life processes in chemical terms — molecules, bonds and reactions inside organisms.","d":"easy"},{"c":"Introduction to Biology","q":"Rearing of fish for food and profit is called:","o":["pisciculture (fish farming)","horticulture","sericulture","apiculture"],"a":0,"e":"Fish farming is fisheries/pisciculture; horticulture is garden plants, sericulture is silkworms, apiculture is bees.","d":"medium"},{"c":"Solving a Biological Problem","q":"The correct sequence of the scientific method is:","o":["hypothesis → observation → law","observation → hypothesis → experiment → conclusion","experiment → observation → hypothesis → law","law → hypothesis → observation"],"a":1,"e":"Biologists observe a problem, form a hypothesis, test it with experiments or observations, then draw conclusions.","d":"easy"},{"c":"Solving a Biological Problem","q":"A hypothesis is best described as:","o":["a final proven answer","a testable, educated guess explaining an observation","a piece of equipment","a random opinion"],"a":1,"e":"A hypothesis must be testable — experiments either support or refute it.","d":"easy"},{"c":"Solving a Biological Problem","q":"In the malaria case study, the biologist who discovered the Plasmodium parasite in patients' blood was:","o":["Ronald Ross","Charles Louis Alphonse Laveran","Louis Pasteur","Robert Koch"],"a":1,"e":"Laveran discovered Plasmodium in human blood (1880); Ronald Ross later showed mosquitoes transmit it.","d":"medium"},{"c":"Solving a Biological Problem","q":"Ronald Ross proved that malaria is transmitted by:","o":["house flies","female Anopheles mosquitoes","cockroaches","contaminated water only"],"a":1,"e":"Ross found the parasite in the stomach of female Anopheles mosquitoes that had fed on malaria patients.","d":"medium"},{"c":"Solving a Biological Problem","q":"An organism that carries and transmits a disease-causing agent without falling ill itself is called a:","o":["pathogen","vector","host tissue","vaccine"],"a":1,"e":"The female Anopheles mosquito is the vector of Plasmodium; the parasite itself is the pathogen.","d":"medium"},{"c":"Solving a Biological Problem","q":"In a controlled experiment, the group that does NOT receive the treatment is called the:","o":["test group","control group","placebo group itself","random group"],"a":1,"e":"The control group provides a baseline for comparison, isolating the effect of the variable being tested.","d":"medium"},{"c":"Solving a Biological Problem","q":"Deduction in the scientific method means:","o":["inferring specific results from a general hypothesis","guessing randomly","collecting equipment","writing a report"],"a":0,"e":"Deductions are the logical consequences of a hypothesis — 'if the hypothesis is true, then we should observe X'.","d":"medium"},{"c":"Solving a Biological Problem","q":"When a hypothesis survives many experiments and gains wide support, it may become a:","o":["theory","question","mistake","variable"],"a":0,"e":"A well-supported hypothesis that explains many observations becomes a theory, the strongest form of scientific explanation.","d":"medium"},{"c":"Solving a Biological Problem","q":"Data expressed in numbers (heights, counts, temperatures) is called:","o":["qualitative data","quantitative data","anecdotal data","imaginary data"],"a":1,"e":"Quantitative data are numerical measurements; qualitative data describe qualities without numbers.","d":"easy"},{"c":"Solving a Biological Problem","q":"The biologist who proved mosquitoes transmit malaria worked mainly in:","o":["India (Subcontinent)","France","Italy","Brazil"],"a":0,"e":"Ronald Ross conducted his decisive mosquito experiments in Secunderabad, India, in 1897.","d":"hard"},{"c":"Biodiversity","q":"Biodiversity refers to:","o":["only the number of animals in a zoo","the variety of life in an area, including species diversity and their interactions","the weight of all plants in a forest","the number of cells in an organism"],"a":1,"e":"Biodiversity covers the variety of species, genetic differences within species and ecosystems they form.","d":"easy"},{"c":"Biodiversity","q":"The basic unit of classification is the:","o":["kingdom","species","genus","phylum"],"a":1,"e":"Species is the smallest, most basic unit — organisms that can interbreed and produce fertile offspring.","d":"easy"},{"c":"Biodiversity","q":"Binomial nomenclature (two-word naming) was introduced by:","o":["Charles Darwin","Carolus Linnaeus","Gregor Mendel","Aristotle"],"a":1,"e":"Linnaeus gave every species a two-part scientific name — genus + species (e.g. Homo sapiens).","d":"easy"},{"c":"Biodiversity","q":"In the scientific name Pisum sativum, the first word represents the:","o":["species","genus","kingdom","order"],"a":1,"e":"The first word (capitalised) is the genus; the second (lowercase) is the species name.","d":"medium"},{"c":"Biodiversity","q":"The correct order of classification groups, from broadest to most specific, is:","o":["kingdom → phylum/division → class → order → family → genus → species","species → genus → family → kingdom","kingdom → species → class → genus","genus → kingdom → species → class"],"a":0,"e":"This hierarchy narrows from kingdom down to species, with fewer organisms at each step.","d":"easy"},{"c":"Biodiversity","q":"The five-kingdom classification system was proposed by:","o":["Robert Whittaker","Carolus Linnaeus","Ernst Haeckel","Charles Darwin"],"a":0,"e":"Robert Whittaker (1969) proposed Monera, Protista, Fungi, Plantae and Animalia.","d":"medium"},{"c":"Biodiversity","q":"Prokaryotic organisms such as bacteria are placed in the kingdom:","o":["Monera","Protista","Fungi","Plantae"],"a":0,"e":"Monera includes all prokaryotes — organisms whose cells lack a true nucleus.","d":"easy"},{"c":"Biodiversity","q":"Viruses are not placed in any of the five kingdoms because they:","o":["are too large","are acellular and cannot live or reproduce without a host","have cell walls","photosynthesise"],"a":1,"e":"Viruses lack cellular organisation and independent life processes, so they sit outside the classic kingdoms.","d":"medium"},{"c":"Biodiversity","q":"Conservation of biodiversity in situ means protecting species:","o":["in their natural habitat","only in laboratories","in zoos only","by freezing seeds only"],"a":0,"e":"In-situ conservation (national parks, reserves) protects whole ecosystems; ex-situ methods include zoos, botanical gardens and seed banks.","d":"medium"},{"c":"Biodiversity","q":"Which of the following is a major threat to biodiversity?","o":["Deforestation and habitat destruction","Organic farming","Establishing national parks","Reforestation"],"a":0,"e":"Habitat loss, deforestation, pollution and over-exploitation destroy species faster than they can recover.","d":"easy"},{"c":"Biodiversity","q":"A species whose population is so small that it faces a high risk of extinction is called:","o":["an endangered species","an abundant species","a keystone species","a weed"],"a":0,"e":"Endangered species need legal protection and habitat conservation to survive.","d":"easy"},{"c":"Cells and Tissues","q":"The cell theory was finally completed by Rudolf Virchow, who stated that:","o":["all cells have a cell wall","new cells arise only from pre-existing cells","cells are made of cellulose","cells lack DNA"],"a":1,"e":"Schleiden and Schwann proposed all living things are made of cells; Virchow added that cells come from cells (Omnis cellula e cellula).","d":"medium"},{"c":"Cells and Tissues","q":"Which microscope can reveal the detailed internal structure (ultrastructure) of organelles?","o":["Light microscope","Electron microscope","Simple magnifying glass","Hand lens"],"a":1,"e":"Electron microscopes resolve far finer detail than light microscopes, revealing organelle ultrastructure.","d":"easy"},{"c":"Cells and Tissues","q":"The fluid mosaic model of the cell membrane was proposed by:","o":["Singer and Nicolson","Watson and Crick","Schleiden and Schwann","Laveran and Ross"],"a":0,"e":"Singer and Nicolson (1972) described the membrane as a fluid bilayer of phospholipids with scattered proteins.","d":"medium"},{"c":"Cells and Tissues","q":"The control centre of the eukaryotic cell, containing chromosomes, is the:","o":["nucleus","ribosome","vacuole","mitochondrion"],"a":0,"e":"The nucleus stores DNA and directs protein synthesis and cell activities.","d":"easy"},{"c":"Cells and Tissues","q":"Which organelle is called the powerhouse of the cell because it produces most ATP?","o":["Mitochondrion","Nucleus","Golgi body","Lysosome"],"a":0,"e":"Mitochondria carry out aerobic respiration, releasing energy as ATP; their folded inner membrane (cristae) increases surface area.","d":"easy"},{"c":"Cells and Tissues","q":"Ribosomes are the site of:","o":["photosynthesis","protein synthesis","lipid storage","digestion"],"a":1,"e":"Ribosomes assemble amino acids into proteins according to instructions from mRNA.","d":"easy"},{"c":"Cells and Tissues","q":"Lysosomes are sometimes called 'suicidal bags' because they:","o":["store food","contain digestive enzymes that can break down the cell itself","make proteins","produce ATP"],"a":1,"e":"If a lysosome ruptures, its enzymes digest the cell — useful for removing damaged cells.","d":"medium"},{"c":"Cells and Tissues","q":"The Golgi apparatus mainly functions in:","o":["packaging and secretion of cell products","energy production","DNA replication","water storage"],"a":0,"e":"The Golgi modifies, packages and routes proteins and lipids for secretion or delivery.","d":"medium"},{"c":"Cells and Tissues","q":"Chloroplasts are found mainly in:","o":["animal cells","plant cells and algae","bacterial cells only","virus particles"],"a":1,"e":"Chloroplasts contain chlorophyll and carry out photosynthesis in plants and algae.","d":"easy"},{"c":"Cells and Tissues","q":"The plant cell wall is made chiefly of:","o":["protein","cellulose","lipid","chitin"],"a":1,"e":"Cellulose fibres give plant cells strength and support; fungal walls contain chitin.","d":"easy"},{"c":"Cells and Tissues","q":"Which structure is present in plant cells but ABSENT in animal cells?","o":["Cell membrane","Nucleus","Plastids and a cell wall","Ribosomes"],"a":2,"e":"Animal cells lack cell walls and plastids; they do have membranes, nuclei and ribosomes.","d":"easy"},{"c":"Cells and Tissues","q":"Prokaryotic cells differ from eukaryotic cells because prokaryotes:","o":["have no true nucleus — their DNA lies free in the nucleoid","are always larger","contain mitochondria","have many membrane-bound organelles"],"a":0,"e":"Prokaryotes (e.g. bacteria) lack a nuclear envelope and membrane-bound organelles.","d":"medium"},{"c":"Cells and Tissues","q":"Meristematic tissues in plants are special because their cells:","o":["are dead at maturity","divide continuously to produce new cells","store food only","conduct water only"],"a":1,"e":"Meristems at root and shoot tips provide growth by continuous cell division; their products form permanent tissues.","d":"medium"},{"c":"Cells and Tissues","q":"Which animal tissue is specialized for contraction and movement?","o":["Muscle tissue","Epithelial tissue","Nervous tissue","Connective tissue"],"a":0,"e":"Muscle tissue (skeletal, smooth, cardiac) contracts to produce movement; nervous tissue conducts signals.","d":"easy"},{"c":"Cell Cycle","q":"The cell cycle's interphase consists of:","o":["G1, S and G2 phases","prophase, metaphase, anaphase, telophase","only mitosis","only cytokinesis"],"a":0,"e":"Interphase (G1 growth, S — DNA replication, G2 preparation) precedes the mitotic phase.","d":"easy"},{"c":"Cell Cycle","q":"DNA replication takes place during which phase of the cell cycle?","o":["G1 phase","S phase","G2 phase","M phase"],"a":1,"e":"During S (synthesis) phase, each chromosome is duplicated so each new cell receives a complete copy.","d":"easy"},{"c":"Cell Cycle","q":"The correct order of mitotic phases is:","o":["prophase → metaphase → anaphase → telophase","metaphase → prophase → telophase → anaphase","anaphase → metaphase → prophase → telophase","telophase → anaphase → metaphase → prophase"],"a":0,"e":"Chromosomes condense (prophase), align at the equator (metaphase), separate to poles (anaphase), and nuclei reform (telophase).","d":"easy"},{"c":"Cell Cycle","q":"During metaphase, chromosomes:","o":["condense and become visible","align at the cell's equator","move to opposite poles","are enclosed in two nuclei"],"a":1,"e":"Spindle fibres align duplicated chromosomes along the metaphase plate before they separate.","d":"medium"},{"c":"Cell Cycle","q":"Cytokinesis in animal cells occurs by:","o":["cell plate formation","cleavage furrow formation","spindle disappearance","chromosome doubling"],"a":1,"e":"Animal cells pinch inward (furrowing) to divide; plant cells build a cell plate because a rigid wall cannot pinch.","d":"medium"},{"c":"Cell Cycle","q":"Meiosis differs from mitosis because meiosis:","o":["produces two identical cells","produces four haploid gametes and introduces variation","occurs in all body tissues","does not divide the nucleus"],"a":1,"e":"Meiosis halves the chromosome number (reduction division) and shuffles genes through crossing over.","d":"medium"},{"c":"Cell Cycle","q":"Crossing over takes place during:","o":["prophase I of meiosis","metaphase II","cytokinesis","interphase of mitosis"],"a":0,"e":"Homologous chromosomes exchange segments in prophase I, creating new gene combinations.","d":"hard"},{"c":"Cell Cycle","q":"Cancer results from:","o":["controlled mitosis","uncontrolled, repeated cell division","too much meiosis","cell death"],"a":1,"e":"When the controls on mitosis fail, cells divide endlessly, forming a tumour that can invade tissues.","d":"easy"},{"c":"Cell Cycle","q":"Programmed, orderly cell death that removes unwanted cells is called:","o":["apoptosis","necrosis","mitosis","cytokinesis"],"a":0,"e":"Apoptosis is a controlled 'cell suicide' essential in development; necrosis is accidental damage death.","d":"medium"},{"c":"Cell Cycle","q":"Mitosis is important mainly for:","o":["growth, repair and replacement of cells","producing gametes","creating variation","reducing chromosome number"],"a":0,"e":"Mitosis produces genetically identical cells for growth and healing; gametes come from meiosis.","d":"easy"},{"c":"Enzymes","q":"Enzymes are best defined as:","o":["inorganic catalysts","biological catalysts, mostly proteins, that speed up reactions","fats that store energy","products of digestion"],"a":1,"e":"Enzymes speed up reactions enormously without being consumed, and are highly specific.","d":"easy"},{"c":"Enzymes","q":"Enzymes speed up reactions by:","o":["raising the temperature","lowering the activation energy","increasing product mass","changing the reaction products"],"a":1,"e":"By lowering activation energy, enzymes let reactions proceed quickly at body temperature.","d":"easy"},{"c":"Enzymes","q":"The model describing an enzyme's rigid active site fitting a specific substrate exactly is the:","o":["lock and key model","fluid mosaic model","cell theory","sliding filament model"],"a":0,"e":"In the lock-and-key model, only the matching substrate fits the active site, explaining enzyme specificity.","d":"medium"},{"c":"Enzymes","q":"The substance on which an enzyme acts is called the:","o":["product","substrate","coenzyme","activator"],"a":1,"e":"The substrate binds to the enzyme's active site and is converted into product(s).","d":"easy"},{"c":"Enzymes","q":"Above their optimum temperature, enzymes:","o":["work faster indefinitely","become denatured and lose function","change into lipids","produce more substrate"],"a":1,"e":"Excess heat breaks the bonds holding the enzyme's shape, denaturing it — activity drops sharply.","d":"easy"},{"c":"Enzymes","q":"Pepsin, a stomach enzyme, works best in:","o":["a strongly acidic pH (about 2)","an alkaline pH (about 9)","neutral pH","boiling water"],"a":0,"e":"The stomach's hydrochloric acid creates the acidic conditions pepsin needs; intestinal enzymes prefer near-neutral or alkaline pH.","d":"medium"},{"c":"Enzymes","q":"The non-protein part that some enzymes require to function is called a:","o":["cofactor (prosthetic group)","substrate","ribosome","vacuole"],"a":0,"e":"Cofactors (metal ions or organic coenzymes) help the apoenzyme (protein part) form a working holoenzyme.","d":"medium"},{"c":"Enzymes","q":"Lipase acts on:","o":["proteins","starch","lipids (fats)","nucleic acids"],"a":2,"e":"Enzyme names often reveal their substrate: lipase digests lipids, protease digests proteins, amylase digests starch.","d":"easy"},{"c":"Enzymes","q":"Which factor does NOT directly affect enzyme activity?","o":["Temperature","pH","Enzyme concentration","The colour of the enzyme"],"a":3,"e":"Temperature, pH, substrate and enzyme concentration all change reaction rate; colour has no effect.","d":"easy"},{"c":"Enzymes","q":"Enzyme specificity means an enzyme:","o":["works on many substrates equally","works on only one or a closely related group of substrates","changes with temperature","is found only in plants"],"a":1,"e":"The active site's shape matches particular substrates — like a lock accepting one key.","d":"easy"},{"c":"Bioenergetics","q":"The raw materials (reactants) of photosynthesis are:","o":["glucose and oxygen","carbon dioxide and water","starch and nitrogen","oxygen and nitrogen"],"a":1,"e":"6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ in the presence of light and chlorophyll.","d":"easy"},{"c":"Bioenergetics","q":"Photosynthesis takes place mainly in the:","o":["mitochondria","chloroplasts","nucleus","cell wall"],"a":1,"e":"Chloroplasts contain chlorophyll, which captures light energy.","d":"easy"},{"c":"Bioenergetics","q":"The energy currency of the cell is:","o":["ADP","ATP","DNA","glucose"],"a":1,"e":"ATP stores and releases usable energy; respiration generates ATP by breaking down glucose.","d":"easy"},{"c":"Bioenergetics","q":"Aerobic respiration differs from anaerobic respiration because aerobic respiration:","o":["does not need oxygen","releases more energy per glucose molecule","occurs in yeast only","produces ethanol"],"a":1,"e":"Aerobic respiration fully oxidises glucose with oxygen, yielding much more ATP than anaerobic pathways.","d":"medium"},{"c":"Bioenergetics","q":"The word equation for aerobic respiration is:","o":["glucose + oxygen → carbon dioxide + water + energy","carbon dioxide + water → glucose + oxygen","glucose → lactic acid + energy","oxygen → glucose + energy"],"a":0,"e":"Respiration is essentially the reverse of photosynthesis, releasing energy for the cell.","d":"easy"},{"c":"Bioenergetics","q":"In yeast cells, anaerobic respiration produces:","o":["lactic acid only","ethanol and carbon dioxide (fermentation)","oxygen","glucose"],"a":1,"e":"Yeast ferments sugars into ethanol and CO₂ — the basis of brewing and bread-making.","d":"medium"},{"c":"Bioenergetics","q":"The muscle cramp felt during vigorous exercise is caused by the buildup of:","o":["lactic acid from anaerobic respiration","ethanol","carbon dioxide in bones","excess oxygen"],"a":0,"e":"When oxygen supply falls short, muscles respire anaerobically, forming lactic acid that causes fatigue and cramps.","d":"easy"},{"c":"Bioenergetics","q":"Which gas enters a leaf mainly through the stomata for photosynthesis?","o":["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],"a":2,"e":"Stomata open to let CO₂ diffuse in; oxygen produced during photosynthesis diffuses out through the same pores.","d":"easy"},{"c":"Bioenergetics","q":"A limiting factor is one that:","o":["speeds all reactions","restricts the rate of a process when in short supply","is always light","stops photosynthesis completely"],"a":1,"e":"Light intensity, CO₂ concentration and temperature can each limit the rate of photosynthesis.","d":"medium"},{"c":"Bioenergetics","q":"Leaves are well adapted for photosynthesis because they:","o":["are thick and woody","are broad and thin, with many chloroplasts and stomata","have no veins","grow underground"],"a":1,"e":"Broad, thin blades capture light and allow gas exchange; veins transport water and products.","d":"easy"},{"c":"Bioenergetics","q":"In respiration, glucose is:","o":["oxidised, releasing energy","reduced to water","created from oxygen","destroyed into atoms"],"a":0,"e":"Glucose is oxidised (loses electrons/hydrogen) while oxygen is reduced — a redox process releasing energy.","d":"medium"},{"c":"Bioenergetics","q":"Photosynthesis and respiration differ because photosynthesis:","o":["releases energy from glucose","stores energy in glucose using light","occurs only at night","requires no light"],"a":1,"e":"Photosynthesis is an energy-storing (anabolic) process; respiration is energy-releasing (catabolic).","d":"medium"},{"c":"Nutrition","q":"Organisms that make their own food from inorganic substances are called:","o":["autotrophs","heterotrophs","parasites","saprophytes"],"a":0,"e":"Autotrophs (photoautotrophs like plants) build organic molecules themselves; heterotrophs must ingest food.","d":"easy"},{"c":"Nutrition","q":"Fungi that feed on dead organic matter show:","o":["holozoic nutrition","saprophytic (saprobic) nutrition","parasitic nutrition","autotrophic nutrition"],"a":1,"e":"Saprophytes secrete enzymes onto dead material and absorb the digested products.","d":"medium"},{"c":"Nutrition","q":"Saliva contains the enzyme amylase, which digests:","o":["proteins","starch into maltose","fats","vitamins"],"a":1,"e":"Salivary amylase begins starch digestion in the mouth; it has little effect on proteins or fats.","d":"easy"},{"c":"Nutrition","q":"Pepsin in the stomach digests proteins and requires:","o":["an alkaline medium","hydrochloric acid to create an acidic medium","bile salts","insulin"],"a":1,"e":"Gastric HCl activates pepsinogen into pepsin and provides the low pH it needs; it also kills microbes.","d":"medium"},{"c":"Nutrition","q":"Bile, produced by the liver, helps fat digestion by:","o":["chemically digesting fats into glycerol","emulsifying large fat drops into smaller droplets","absorbing proteins","making the chyme acidic"],"a":1,"e":"Bile is not an enzyme — it emulsifies fats, giving lipase a larger surface area to work on.","d":"medium"},{"c":"Nutrition","q":"Most absorption of digested food occurs in the:","o":["stomach","small intestine, through villi","large intestine","mouth"],"a":1,"e":"Villi and microvilli give the small intestine an enormous surface area for absorbing nutrients into blood.","d":"easy"},{"c":"Nutrition","q":"The main function of the large intestine is to:","o":["digest proteins","absorb water and mineral salts","produce bile","store bile"],"a":1,"e":"The large intestine reabsorbs water, compacting undigested material into faeces.","d":"easy"},{"c":"Nutrition","q":"Deficiency of vitamin C in the diet causes:","o":["rickets","scurvy","night blindness","goitre"],"a":1,"e":"Vitamin C deficiency weakens connective tissue, causing bleeding gums and slow healing — scurvy.","d":"easy"},{"c":"Nutrition","q":"Vitamin D deficiency in children leads to:","o":["scurvy","rickets (soft, bent bones)","anaemia","obesity"],"a":1,"e":"Vitamin D helps absorb calcium; without it, bones soften and deform (rickets).","d":"easy"},{"c":"Nutrition","q":"Kwashiorkor is a deficiency disease caused by lack of:","o":["total calories","protein in the diet","vitamin A","iron only"],"a":1,"e":"Protein deficiency in young children causes swelling, hair changes and weakness — kwashiorkor; marasmus is overall calorie deficiency.","d":"medium"},{"c":"Nutrition","q":"Dietary fibre (roughage) mainly helps to:","o":["provide energy","keep the digestive tract moving and prevent constipation","build muscles","replace vitamins"],"a":1,"e":"Fibre is indigestible plant material that adds bulk and speeds passage, preventing constipation.","d":"easy"},{"c":"Transport","q":"In plants, water and dissolved minerals are carried by:","o":["phloem","xylem","stomata","root cortex only"],"a":1,"e":"Xylem vessels transport water and minerals upward from roots; phloem translocates food.","d":"easy"},{"c":"Transport","q":"The transport of prepared food (sucrose) through phloem is called:","o":["transpiration","translocation","evaporation","guttation"],"a":1,"e":"Translocation moves organic products of photosynthesis from leaves (sources) to roots, fruits and growing tips (sinks).","d":"medium"},{"c":"Transport","q":"Loss of water vapour from the aerial parts of a plant, mainly through stomata, is:","o":["transpiration","respiration","photosynthesis","digestion"],"a":0,"e":"Transpiration creates a pull that draws water up the xylem and cools the plant.","d":"easy"},{"c":"Transport","q":"Stomata open and close because of changes in:","o":["guard cells (turgor pressure)","root hair length","xylem width","petal colour"],"a":0,"e":"Guard cells swell with water to open the pore and lose turgor to close it, regulating gas exchange and water loss.","d":"medium"},{"c":"Transport","q":"Water enters root hairs from the soil mainly by:","o":["osmosis","active transport of sugars","evaporation","phloem suction"],"a":0,"e":"Soil water is more dilute than root cell sap, so water diffuses in through the semi-permeable membranes by osmosis.","d":"easy"},{"c":"Transport","q":"How many chambers does the human heart have?","o":["two","three","four","five"],"a":2,"e":"Two atria receive blood and two ventricles pump it out — a double pump for lungs and body.","d":"easy"},{"c":"Transport","q":"The pacemaker of the human heart is the:","o":["SA node (sino-atrial node)","AV valve","aorta","ventricle wall"],"a":0,"e":"The SA node generates regular electrical impulses that set the heartbeat rate.","d":"medium"},{"c":"Transport","q":"Arteries differ from veins because arteries:","o":["have thinner walls","carry blood away from the heart at high pressure","always carry oxygenated blood","contain valves everywhere"],"a":1,"e":"Thick, muscular, elastic artery walls handle high pressure; veins carry blood back at low pressure and often have valves.","d":"medium"},{"c":"Transport","q":"In the ABO blood group system, a person with blood group A has:","o":["A antigens and anti-B antibodies","B antigens and anti-A antibodies","no antigens","both A and B antigens"],"a":0,"e":"Group A red cells carry A antigens; the plasma contains antibodies against B. Group AB has both antigens and no anti-A/anti-B antibodies.","d":"hard"},{"c":"Transport","q":"Blood clotting requires platelets and the conversion of:","o":["fibrinogen into fibrin","fibrin into fibrinogen","haemoglobin into plasma","plasma into water"],"a":0,"e":"Activated platelets trigger a cascade ending with fibrinogen forming fibrin threads that trap cells into a clot.","d":"medium"},{"c":"Transport","q":"Which blood type is known as the universal donor (for red-cell transfusion)?","o":["AB positive","O negative","A positive","B negative"],"a":1,"e":"O negative red cells carry neither A nor B antigens nor Rh antigen, so they are least likely to trigger a reaction.","d":"medium"}]}};</script>
+<script>
+'use strict';
+/* FBISE Prep Hub — offline companion quiz app (self-contained, no network needed). */
+var DATA = DATA || {};
+var CHAPTER_ICONS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+var S = {
+  view: 'home', subject: 'phy9', mode: 'practice', chapters: [], diffs: [],
+  count: 10, quiz: null, dark: false, resultsFilter: 'all', timerId: null
+};
+
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function load(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function fmtTime(sec) {
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+function subj() { return DATA[S.subject]; }
+function letter(i) { return ['a', 'b', 'c', 'd'][i]; }
+
+function poolFor() {
+  var s = subj();
+  return s.questions.filter(function (q) {
+    if (S.chapters.length && S.chapters.indexOf(q.c) === -1) return false;
+    if (S.diffs.length && S.diffs.indexOf(q.d) === -1) return false;
+    return true;
+  });
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  var app = document.getElementById('app');
+  if (S.view === 'home') app.innerHTML = viewHome();
+  else if (S.view === 'quiz') app.innerHTML = viewQuiz();
+  else if (S.view === 'results') app.innerHTML = viewResults();
+  if (S.view === 'quiz') startTimerIfNeeded();
+}
+
+function viewHome() {
+  var keys = Object.keys(DATA);
+  var html = '<header class="hero">' +
+    '<div class="hero-top"><h1>FBISE Prep Hub</h1>' +
+    '<button class="icon-btn" data-action="toggle-dark" aria-label="Toggle dark mode">' + (S.dark ? '☀' : '🌙') + '</button></div>' +
+    '<p class="hero-sub">Offline MCQ practice — Grade 9 bank · works without internet</p>' +
+    '<p class="disclaimer">Independent study resource; not affiliated with FBISE.</p></header>';
+
+  html += '<section class="card"><h2>1 · Choose subject</h2><div class="row wrap">';
+  keys.forEach(function (k) {
+    var s = DATA[k];
+    html += '<button class="pill ' + (S.subject === k ? 'sel' : '') + '" data-action="pick-subject" data-k="' + k + '">' +
+      esc(s.name) + ' <span class="badge">' + s.questions.length + '</span></button>';
+  });
+  html += '</div></section>';
+
+  html += '<section class="card"><h2>2 · Mode</h2><div class="row wrap">';
+  html += '<button class="pill ' + (S.mode === 'practice' ? 'sel' : '') + '" data-action="set-mode" data-k="practice">Practice <small>instant answers</small></button>';
+  html += '<button class="pill ' + (S.mode === 'exam' ? 'sel' : '') + '" data-action="set-mode" data-k="exam">Timed exam <small>answers after submit</small></button>';
+  html += '</div></section>';
+
+  var s = subj();
+  html += '<section class="card"><h2>3 · Chapters <button class="link-btn" data-action="toggle-all-chapters">' + (S.chapters.length ? 'clear' : 'select all') + '</button></h2><div class="row wrap">';
+  s.chapters.forEach(function (c) {
+    var n = s.questions.filter(function (q) { return q.c === c; }).length;
+    var on = S.chapters.indexOf(c) !== -1;
+    html += '<button class="chip ' + (on ? 'sel' : '') + (n === 0 ? ' dim' : '') + '" data-action="toggle-chapter" data-k="' + esc(c) + '">' + esc(c) + ' <span class="badge">' + n + '</span></button>';
+  });
+  html += '</div></section>';
+
+  html += '<section class="card"><h2>4 · Difficulty</h2><div class="row wrap">';
+  ['easy', 'medium', 'hard'].forEach(function (d) {
+    var on = S.diffs.indexOf(d) !== -1;
+    html += '<button class="pill ' + (on ? 'sel' : '') + '" data-action="toggle-diff" data-k="' + d + '">' + CHAPTER_ICONS[d] + '</button>';
+  });
+  html += '<small class="muted">empty = all difficulties</small></div></section>';
+
+  var pool = poolFor();
+  html += '<section class="card"><h2>5 · Questions</h2><div class="row wrap">';
+  [5, 10, 15, 20, 999].forEach(function (n) {
+    var label = n === 999 ? 'All (' + Math.min(pool.length, 100) + '+' + ')' : String(n);
+    if (n === 999 && pool.length < 25) label = 'All (' + pool.length + ')';
+    html += '<button class="pill ' + (S.count === n ? 'sel' : '') + '" data-action="set-count" data-k="' + n + '">' + label + '</button>';
+  });
+  html += '</div><p class="muted">' + pool.length + ' question(s) match your filters.</p></section>';
+
+  html += '<button class="btn primary big" data-action="start" ' + (pool.length === 0 ? 'disabled' : '') + '>Start ' + (S.mode === 'exam' ? 'timed exam' : 'practice') + ' →</button>';
+  html += '<footer class="foot">Full version (admin, past papers, accounts, 272 MCQs) runs on the web server.</footer>';
+  return html;
+}
+
+function viewQuiz() {
+  var z = S.quiz, q = z.qs[z.idx], feedback = z.feedback[z.idx];
+  var answered = z.answers.filter(function (a) { return a !== null; }).length;
+  var html = '<header class="qhead"><div><span class="mode-tag">' + (z.mode === 'exam' ? 'Timed exam' : 'Practice') + '</span>' +
+    '<strong>' + esc(subj().name) + '</strong></div>' +
+    '<div class="qhead-right">' + (z.duration ? '<span id="timer" class="timer">⏱ ' + fmtTime(z.remaining) + '</span>' : '') +
+    '<span class="badge">' + answered + '/' + z.qs.length + '</span>' +
+    '<button class="icon-btn" data-action="toggle-dark" aria-label="Toggle dark mode">' + (S.dark ? '☀' : '🌙') + '</button></div></header>';
+
+  html += '<div class="bar"><div class="bar-fill" style="width:' + (((z.idx + 1) / z.qs.length) * 100) + '%"></div></div>';
+
+  html += '<section class="card qcard"><div class="qmeta"><span>Question ' + (z.idx + 1) + ' of ' + z.qs.length + '</span>' +
+    '<span class="badge">' + esc(q.c) + '</span><span class="badge b-' + q.d + '">' + CHAPTER_ICONS[q.d] + '</span>' +
+    '<button class="star ' + (z.marks[z.idx] ? 'on' : '') + '" data-action="mark">' + (z.marks[z.idx] ? '★ Marked' : '☆ Mark') + '</button></div>';
+  html += '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+  q.o.forEach(function (opt, i) {
+    var cls = 'opt';
+    if (feedback) {
+      if (i === feedback.correctIndex) cls += ' correct';
+      else if (i === feedback.sel && !feedback.correct) cls += ' wrong';
+    } else if (z.answers[z.idx] === i) cls += ' picked';
+    html += '<button class="' + cls + '" data-action="pick" data-k="' + i + '" ' + (feedback ? 'disabled' : '') + '>' +
+      '<span class="opt-letter">' + letter(i) + '</span><span>' + esc(opt) + '</span>' +
+      (feedback && i === feedback.correctIndex ? '<span class="tag-ok">✓</span>' : '') +
+      (feedback && i === feedback.sel && !feedback.correct ? '<span class="tag-no">✗</span>' : '') + '</button>';
+  });
+  html += '</div>';
+  if (feedback) {
+    html += '<div class="fb ' + (feedback.correct ? 'fb-ok' : 'fb-no') + '"><strong>' + (feedback.correct ? 'Correct!' : 'Not quite.') + '</strong> ' + esc(feedback.explanation) + '</div>';
+  }
+  html += '</section>';
+
+  html += '<div class="qnav"><button class="btn ghost" data-action="prev" ' + (z.idx === 0 ? 'disabled' : '') + '>← Prev</button>' +
+    '<button class="btn outline" data-action="open-grid">Grid (' + answered + '/' + z.qs.length + ')</button>' +
+    '<button class="btn ghost" data-action="next" ' + (z.idx === z.qs.length - 1 ? 'disabled' : '') + '>Next →</button></div>';
+  html += '<button class="btn amber big" data-action="confirm-submit">Submit quiz</button>';
+  html += '<div id="modal"></div>';
+  return html;
+}
+
+function viewGrid() {
+  var z = S.quiz;
+  var html = '<div class="modal-bg" data-action="close-modal"><div class="modal card">';
+  html += '<h3>Question navigator</h3><div class="legend"><span class="dot ok"></span>answered <span class="dot mark"></span>marked <span class="dot"></span>unseen</div><div class="gridbox">';
+  z.qs.forEach(function (q, i) {
+    var cls = 'gcell';
+    if (i === z.idx) cls += ' cur';
+    if (z.marks[i]) cls += ' marked';
+    else if (z.answers[i] !== null || z.feedback[i]) cls += ' done';
+    html += '<button class="' + cls + '" data-action="goto" data-k="' + i + '">' + (i + 1) + '</button>';
+  });
+  html += '</div><button class="btn outline" data-action="close-modal">Close</button></div></div>';
+  return html;
+}
+
+function viewConfirm() {
+  var z = S.quiz;
+  var answered = z.answers.filter(function (a) { return a !== null; }).length;
+  var left = z.qs.length - answered;
+  var html = '<div class="modal-bg" data-action="close-modal"><div class="modal card">';
+  html += '<h3>Submit quiz?</h3><p>You answered <strong>' + answered + '</strong> of <strong>' + z.qs.length + '</strong>.' +
+    (left > 0 ? ' <em class="warn">' + left + ' unanswered will be marked incorrect.</em>' : '') + '</p>';
+  html += '<div class="row end"><button class="btn outline" data-action="close-modal">Keep working</button>' +
+    '<button class="btn primary" data-action="submit">Submit now</button></div></div></div>';
+  return html;
+}
+
+function viewResults() {
+  var z = S.quiz;
+  var wrong = [], skipped = 0, correct = 0;
+  z.qs.forEach(function (q, i) {
+    var a = z.answers[i];
+    if (a === null) skipped++;
+    else if (a === q.a) correct++;
+    else wrong.push(i);
+  });
+  var total = z.qs.length;
+  var pct = total ? Math.round((correct / total) * 100) : 0;
+  var ring = 2 * Math.PI * 52;
+  var color = pct >= 80 ? '#14B8A6' : pct >= 50 ? '#F4B740' : '#ef4444';
+
+  var html = '<header class="qhead"><div><strong>Results — ' + esc(subj().name) + '</strong></div>' +
+    '<button class="icon-btn" data-action="toggle-dark" aria-label="Toggle dark mode">' + (S.dark ? '☀' : '🌙') + '</button></header>';
+
+  html += '<section class="card result-top"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ring-bg"></circle>' +
+    '<circle cx="60" cy="60" r="52" class="ring-fg" stroke="' + color + '" stroke-dasharray="' + ring + '" stroke-dashoffset="' + (ring * (1 - pct / 100)) + '"></circle>' +
+    '<text x="60" y="57" class="ring-pct">' + pct + '%</text><text x="60" y="74" class="ring-sub">' + correct + '/' + total + '</text></svg>';
+  html += '<div class="stats"><div><b>' + correct + '</b><span>correct</span></div><div><b>' + (total - correct - skipped) + '</b><span>wrong</span></div>' +
+    '<div><b>' + skipped + '</b><span>skipped</span></div><div><b>' + fmtTime(z.used) + '</b><span>time</span></div></div></section>';
+
+  if (wrong.length) html += '<button class="btn amber big" data-action="retry-mistakes">Retry ' + wrong.length + ' mistake(s) →</button>';
+
+  html += '<div class="row tabs"><button class="pill ' + (S.resultsFilter === 'all' ? 'sel' : '') + '" data-action="set-filter" data-k="all">All</button>' +
+    '<button class="pill ' + (S.resultsFilter === 'incorrect' ? 'sel' : '') + '" data-action="set-filter" data-k="incorrect">Incorrect</button>' +
+    '<button class="pill ' + (S.resultsFilter === 'correct' ? 'sel' : '') + '" data-action="set-filter" data-k="correct">Correct</button>' +
+    '<button class="pill ' + (S.resultsFilter === 'skipped' ? 'sel' : '') + '" data-action="set-filter" data-k="skipped">Skipped</button></div>';
+
+  var shown = 0;
+  z.qs.forEach(function (q, i) {
+    var a = z.answers[i];
+    var isC = a === q.a, isS = a === null;
+    if (S.resultsFilter === 'incorrect' && (isC || isS)) return;
+    if (S.resultsFilter === 'correct' && !isC) return;
+    if (S.resultsFilter === 'skipped' && !isS) return;
+    shown++;
+    var cls = isC ? 'ok' : isS ? 'skip' : 'no';
+    html += '<section class="card review ' + cls + '"><div class="qmeta"><span>Q' + (i + 1) + '</span><span class="badge">' + esc(q.c) + '</span>' +
+      '<span class="badge ' + (isC ? 'b-ok' : isS ? '' : 'b-no') + '">' + (isC ? '✓ Correct' : isS ? '— Skipped' : '✗ Incorrect') + '</span></div>';
+    html += '<p class="qtext">' + esc(q.q) + '</p><div class="opts small">';
+    q.o.forEach(function (opt, oi) {
+      var c = 'opt small';
+      if (oi === q.a) c += ' correct';
+      else if (oi === a) c += ' wrong';
+      html += '<div class="' + c + '"><span class="opt-letter">' + letter(oi) + '</span><span>' + esc(opt) + '</span>' +
+        (oi === q.a ? '<span class="tag-ok">correct</span>' : oi === a ? '<span class="tag-no">you</span>' : '') + '</div>';
+    });
+    html += '</div><div class="fb"><strong>Why:</strong> ' + esc(q.e) + '</div></section>';
+  });
+  if (!shown) html += '<p class="muted center">Nothing in this filter.</p>';
+  html += '<button class="btn outline big" data-action="back-home">← Home</button>';
+  return html;
+}
+
+/* ---------- quiz engine ---------- */
+function startQuiz(qids) {
+  var pool = qids || poolFor();
+  var qs = shuffle(pool).slice(0, S.count === 999 ? Math.min(pool.length, 100) : Math.min(S.count, pool.length));
+  S.quiz = {
+    mode: S.mode, qs: qs, idx: 0,
+    answers: qs.map(function () { return null; }),
+    marks: qs.map(function () { return false; }),
+    feedback: qs.map(function () { return null; }),
+    duration: S.mode === 'exam' ? qs.length * 60 : 0,
+    remaining: S.mode === 'exam' ? qs.length * 60 : 0,
+    startedAt: Date.now(), used: 0
+  };
+  S.view = 'quiz';
+  render();
+}
+
+function startTimerIfNeeded() {
+  clearInterval(S.timerId);
+  if (!S.quiz || !S.quiz.duration) return;
+  S.timerId = setInterval(function () {
+    var z = S.quiz;
+    if (!z || S.view !== 'quiz') { clearInterval(S.timerId); return; }
+    z.remaining--;
+    var el = document.getElementById('timer');
+    if (el) { el.textContent = '⏱ ' + fmtTime(Math.max(0, z.remaining)); el.className = 'timer' + (z.remaining <= 30 ? ' crit' : z.remaining <= 60 ? ' low' : ''); }
+    if (z.remaining <= 0) { clearInterval(S.timerId); doSubmit(); }
+  }, 1000);
+}
+
+function doSubmit() {
+  var z = S.quiz;
+  z.used = Math.max(1, Math.round((Date.now() - z.startedAt) / 1000));
+  clearInterval(S.timerId);
+  S.view = 'results';
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('[data-action]');
+  if (!t) return;
+  var action = t.getAttribute('data-action');
+  var k = t.getAttribute('data-k');
+  switch (action) {
+    case 'toggle-dark':
+      S.dark = !S.dark; store('dark', S.dark);
+      document.documentElement.classList.toggle('dark', S.dark); render(); break;
+    case 'pick-subject': S.subject = k; S.chapters = []; render(); break;
+    case 'set-mode': S.mode = k; render(); break;
+    case 'toggle-chapter': {
+      var i = S.chapters.indexOf(k);
+      if (i === -1) S.chapters.push(k); else S.chapters.splice(i, 1);
+      render(); break;
+    }
+    case 'toggle-all-chapters': S.chapters = S.chapters.length ? [] : subj().chapters.slice(); render(); break;
+    case 'toggle-diff': {
+      var d = S.diffs.indexOf(k);
+      if (d === -1) S.diffs.push(k); else S.diffs.splice(d, 1);
+      render(); break;
+    }
+    case 'set-count': S.count = Number(k); render(); break;
+    case 'start': startQuiz(); window.scrollTo(0, 0); break;
+    case 'pick': {
+      var z = S.quiz, q = z.qs[z.idx], sel = Number(k);
+      if (z.feedback[z.idx]) break;
+      z.answers[z.idx] = sel;
+      if (z.mode === 'practice') {
+        z.feedback[z.idx] = { sel: sel, correct: sel === q.a, correctIndex: q.a, explanation: q.e };
+        render();
+      }
+      break;
+    }
+    case 'mark': S.quiz.marks[S.quiz.idx] = !S.quiz.marks[S.quiz.idx]; render(); break;
+    case 'open-grid': document.getElementById('modal').innerHTML = viewGrid(); break;
+    case 'confirm-submit': document.getElementById('modal').innerHTML = viewConfirm(); break;
+    case 'close-modal': document.getElementById('modal').innerHTML = ''; break;
+    case 'goto': S.quiz.idx = Number(k); document.getElementById('modal').innerHTML = ''; render(); break;
+    case 'prev': if (S.quiz.idx > 0) { S.quiz.idx--; render(); } break;
+    case 'next': if (S.quiz.idx < S.quiz.qs.length - 1) { S.quiz.idx++; render(); } break;
+    case 'submit': doSubmit(); break;
+    case 'set-filter': S.resultsFilter = k; render(); break;
+    case 'retry-mistakes': {
+      var wrongIds = [];
+      S.quiz.qs.forEach(function (q, i) { if (S.quiz.answers[i] !== null && S.quiz.answers[i] !== q.a) wrongIds.push(q); });
+      if (wrongIds.length) startQuiz(wrongIds);
+      window.scrollTo(0, 0);
+      break;
+    }
+    case 'back-home': S.view = 'home'; S.quiz = null; render(); window.scrollTo(0, 0); break;
+  }
+});
+
+document.addEventListener('keydown', function (ev) {
+  if (S.view !== 'quiz') return;
+  var z = S.quiz;
+  if (['1', '2', '3', '4'].indexOf(ev.key) !== -1) {
+    var btn = document.querySelector('[data-action="pick"][data-k="' + (Number(ev.key) - 1) + '"]');
+    if (btn && !z.feedback[z.idx]) btn.click();
+  }
+  if (ev.key === 'ArrowRight') { var n = document.querySelector('[data-action="next"]'); if (n && !n.disabled) n.click(); }
+  if (ev.key === 'ArrowLeft') { var p = document.querySelector('[data-action="prev"]'); if (p && !p.disabled) p.click(); }
+});
+
+(function init() {
+  var d = load('dark');
+  if (d) { S.dark = d; document.documentElement.classList.toggle('dark', S.dark); }
+  render();
+})();
+
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6f932574ecc97dc',t:'MTc5ODIxNTg3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f932574ecc97dc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
